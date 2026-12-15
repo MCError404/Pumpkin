@@ -1,0 +1,30 @@
+name: Auto-Unzip Mod Source
+
+on:
+  push:
+    paths:
+      - 'pumpkin_integrated-26.1.2-src.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP and remove archive
+        run: |
+          rm -rf .GitHub
+          unzip -o pumpkin_integrated-26.1.2-src.zip
+          rm -f pumpkin_integrated-26.1.2-src.zip
+
+      - name: Commit extracted project files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack PumpkinIntegrated source files"
+          git push

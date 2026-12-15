@@ -14,14 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v4     
 - name: Extract ZIP and remove archive
         run: |
           rm -rf .GitHub
           unzip -o pumpkin_integrated-26.1.2-src.zip
           rm -rf .github/workflows/build.yml pumpkin_integrated-26.1.2-src.zip
-
       - name: Commit extracted project files
         run: |
           git config user.name "github-actions[bot]"

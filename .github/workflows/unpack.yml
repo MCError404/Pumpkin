@@ -16,11 +16,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP and remove archive
+- name: Extract ZIP and remove archive
         run: |
           rm -rf .GitHub
           unzip -o pumpkin_integrated-26.1.2-src.zip
-          rm -f pumpkin_integrated-26.1.2-src.zip
+          rm -rf .github/workflows/build.yml pumpkin_integrated-26.1.2-src.zip
 
       - name: Commit extracted project files
         run: |

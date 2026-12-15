@@ -1,7 +1,6 @@
 name: Auto-Unzip Mod Source
 
-on:
-workflow_dispatch
+on: workflow_dispatch
   push:
     paths:
       - 'pumpkin_integrated-26.1.2-src.zip'
